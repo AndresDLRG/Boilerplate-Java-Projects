@@ -1,0 +1,236 @@
+# =================================================================
+# SPRING BOOT REST API BOILERPLATE - MAIN CONFIGURATION
+# =================================================================
+
+spring:
+  application:
+    name: spring-boot-rest-api-boilerplate
+    version: '@project.version@'
+  
+  profiles:
+    active: dev
+  
+  # =================================================================
+  # JPA / HIBERNATE CONFIGURATION
+  # =================================================================
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Use Flyway for schema management
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 25
+        order_inserts: true
+        order_updates: true
+        batch_versioned_data: true
+    open-in-view: false  # Prevent lazy loading issues
+  
+  # =================================================================
+  # DATASOURCE CONFIGURATION
+  # =================================================================
+  datasource:
+    url: jdbc:postgresql://localhost:5432/boilerplate_api
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: HikariCP-Pool
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      leak-detection-threshold: 60000
+  
+  # =================================================================
+  # FLYWAY CONFIGURATION
+  # =================================================================
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    validate-on-migrate: true
+    locations: classpath:db/migration
+    table: flyway_schema_history
+  
+  # =================================================================
+  # REDIS CONFIGURATION
+  # =================================================================
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: redis_password
+      database: 0
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 2
+          max-wait: -1ms
+  
+  # =================================================================
+  # CACHE CONFIGURATION
+  # =================================================================
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000  # 10 minutes
+      key-prefix: "boilerplate:cache:"
+      use-key-prefix: true
+  
+  # =================================================================
+  # WEB CONFIGURATION
+  # =================================================================
+  web:
+    locale: en_US
+    locale-resolver: fixed
+  
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+      file-size-threshold: 2KB
+  
+  # =================================================================
+  # JACKSON CONFIGURATION
+  # =================================================================
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    deserialization:
+      fail-on-unknown-properties: false
+    time-zone: UTC
+    date-format: yyyy-MM-dd'T'HH:mm:ss.SSS'Z'
+
+# =================================================================
+# SERVER CONFIGURATION
+# =================================================================
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
+  error:
+    include-stacktrace: never
+    include-message: always
+
+# =================================================================
+# MANAGEMENT / ACTUATOR CONFIGURATION
+# =================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,flyway,caches
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      show-components: always
+    metrics:
+      access: unrestricted
+    prometheus:
+      access: unrestricted
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      slo:
+        http.server.requests: 10ms,50ms,100ms,200ms,500ms,1s,2s,5s,10s
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  info:
+    env:
+      enabled: true
+    java:
+      enabled: true
+    os:
+      enabled: true
+
+# =================================================================
+# SPRINGDOC / SWAGGER CONFIGURATION
+# =================================================================
+springdoc:
+  api-docs:
+    path: /api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operationsSorter: method
+    tagsSorter: alpha
+    displayRequestDuration: true
+    show-extensions: true
+    show-common-extensions: true
+  show-actuator: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+# =================================================================
+# LOGGING CONFIGURATION
+# =================================================================
+logging:
+  level:
+    com.andresdlrg.boilerplate.api: INFO
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.flywaydb: INFO
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %5p ${PID:- } --- [%t] %-40.40logger{39} : %m%n%wEx"
+
+# =================================================================
+# APPLICATION SPECIFIC CONFIGURATION
+# =================================================================
+app:
+  name: Spring Boot REST API Boilerplate
+  version: '@project.version@'
+  description: A comprehensive Spring Boot REST API demonstrating modern Java development practices
+  
+  # File storage configuration
+  file-storage:
+    upload-dir: uploads
+    max-file-size: 10MB
+    allowed-extensions: jpg,jpeg,png,gif,bmp,webp
+    
+  # API configuration
+  api:
+    version: v1
+    base-path: /api/v1
+    
+  # Pagination defaults
+  pagination:
+    default-page-size: 20
+    max-page-size: 100
+    
+  # Cache configuration
+  cache:
+    default-ttl: 600  # 10 minutes in seconds
+    book-ttl: 1800    # 30 minutes in seconds
+    author-ttl: 3600  # 1 hour in seconds
+
+# =================================================================
+# OPENTELEMETRY CONFIGURATION
+# =================================================================
+otel:
+  service:
+    name: spring-boot-rest-api-boilerplate
+  exporter:
+    otlp:
+      endpoint: http://localhost:4317
+  resource:
+    attributes:
+      service.name: spring-boot-rest-api-boilerplate
+      service.version: '@project.version@'

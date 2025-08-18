@@ -1,0 +1,136 @@
+# =================================================================
+# PRODUCTION PROFILE CONFIGURATION
+# =================================================================
+
+spring:
+  # =================================================================
+  # PRODUCTION JPA CONFIGURATION
+  # =================================================================
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Never auto-create in production
+    show-sql: false
+    properties:
+      hibernate:
+        generate_statistics: false
+        format_sql: false
+        use_sql_comments: false
+  
+  # =================================================================
+  # PRODUCTION DATASOURCE CONFIGURATION
+  # =================================================================
+  datasource:
+    # Use environment variables in production
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/boilerplate_api}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL_SIZE:30}
+      minimum-idle: ${DATABASE_POOL_MIN_IDLE:10}
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      leak-detection-threshold: 60000
+  
+  # =================================================================
+  # PRODUCTION REDIS CONFIGURATION
+  # =================================================================
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:redis_password}
+      database: ${REDIS_DATABASE:0}
+      ssl: 
+        enabled: ${REDIS_SSL:false}
+      lettuce:
+        pool:
+          max-active: ${REDIS_POOL_MAX_ACTIVE:20}
+          max-idle: ${REDIS_POOL_MAX_IDLE:10}
+          min-idle: ${REDIS_POOL_MIN_IDLE:5}
+
+# =================================================================
+# PRODUCTION SERVER CONFIGURATION
+# =================================================================
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+  error:
+    include-stacktrace: never
+    include-message: never
+  shutdown: graceful
+
+# =================================================================
+# PRODUCTION LOGGING CONFIGURATION
+# =================================================================
+logging:
+  level:
+    com.andresdlrg.boilerplate.api: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: WARN
+    org.springframework.security: WARN
+    root: WARN
+  
+  file:
+    name: logs/application.log
+  
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
+
+# =================================================================
+# PRODUCTION ACTUATOR CONFIGURATION
+# =================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: when-authorized
+      show-components: never
+    info.access.enabled: true
+    metrics.access.enabled: true
+    prometheus.access.enabled: true
+
+  server:
+    port: ${MANAGEMENT_PORT:8081}  # Different port for actuator in production
+
+# =================================================================
+# PRODUCTION SWAGGER CONFIGURATION
+# =================================================================
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}  # Disable Swagger in production by default
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+
+# =================================================================
+# PRODUCTION APPLICATION SETTINGS
+# =================================================================
+app:
+  file-storage:
+    upload-dir: ${FILE_UPLOAD_DIR:/var/app/uploads}
+  
+  cache:
+    default-ttl: ${CACHE_DEFAULT_TTL:1800}  # 30 minutes
+    book-ttl: ${CACHE_BOOK_TTL:3600}        # 1 hour
+    author-ttl: ${CACHE_AUTHOR_TTL:7200}    # 2 hours
+
+# =================================================================
+# PRODUCTION OPENTELEMETRY CONFIGURATION
+# =================================================================
+otel:
+  exporter:
+    otlp:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:http://localhost:4317}
+  resource:
+    attributes:
+      environment: production
+      service.name: spring-boot-rest-api-boilerplate
+      service.version: '@project.version@'

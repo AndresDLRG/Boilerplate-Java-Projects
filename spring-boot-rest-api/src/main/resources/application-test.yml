@@ -1,0 +1,105 @@
+# =================================================================
+# TEST PROFILE CONFIGURATION
+# =================================================================
+
+spring:
+  # =================================================================
+  # TEST DATASOURCE CONFIGURATION (H2 In-Memory)
+  # =================================================================
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  
+  # =================================================================
+  # TEST JPA CONFIGURATION
+  # =================================================================
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: false
+  
+  # =================================================================
+  # TEST FLYWAY CONFIGURATION
+  # =================================================================
+  flyway:
+    enabled: false  # Disable Flyway for tests, use JPA DDL
+  
+  # =================================================================
+  # TEST REDIS CONFIGURATION (Embedded/Mock)
+  # =================================================================
+  data:
+    redis:
+      host: localhost
+      port: 6370  # Different port for test
+      password: 
+      database: 1
+  
+  cache:
+    type: simple  # Use simple cache for tests
+  
+  # =================================================================
+  # TEST WEB CONFIGURATION
+  # =================================================================
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 1MB
+
+# =================================================================
+# TEST LOGGING CONFIGURATION
+# =================================================================
+logging:
+  level:
+    com.andresdlrg.boilerplate.api: DEBUG
+    org.springframework.test: INFO
+    org.springframework.boot.test: INFO
+    org.hibernate.SQL: DEBUG
+    org.testcontainers: DEBUG
+    root: WARN
+  
+  pattern:
+    console: "%clr(%d{HH:mm:ss.SSS}){faint} %clr(%5p) %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+
+# =================================================================
+# TEST ACTUATOR CONFIGURATION
+# =================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# =================================================================
+# TEST APPLICATION SETTINGS
+# =================================================================
+app:
+  file-storage:
+    upload-dir: uploads/test
+  
+  pagination:
+    default-page-size: 5
+    max-page-size: 10
+  
+  cache:
+    default-ttl: 60  # Shorter TTL for tests
+    book-ttl: 60
+    author-ttl: 60
+
+# =================================================================
+# TESTCONTAINERS CONFIGURATION
+# =================================================================
+testcontainers:
+  reuse:
+    enable: true

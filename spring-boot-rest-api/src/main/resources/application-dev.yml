@@ -1,0 +1,76 @@
+# =================================================================
+# DEVELOPMENT PROFILE CONFIGURATION
+# =================================================================
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+        generate_statistics: true
+  
+  devtools:
+    restart:
+      enabled: true
+    livereload:
+      enabled: true
+  
+  h2:
+    console:
+      enabled: false  # We're using PostgreSQL
+
+# =================================================================
+# DEVELOPMENT LOGGING
+# =================================================================
+logging:
+  level:
+    com.andresdlrg.boilerplate.api: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework.cache: DEBUG
+    org.springframework.data.redis: DEBUG
+    root: INFO
+  
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+
+# =================================================================
+# DEVELOPMENT ACTUATOR
+# =================================================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"  # Expose all endpoints in development
+  endpoint:
+    health:
+      show-details: always
+
+# =================================================================
+# DEVELOPMENT SWAGGER
+# =================================================================
+springdoc:
+  swagger-ui:
+    enabled: true
+    try-it-out-enabled: true
+  api-docs:
+    enabled: true
+
+# =================================================================
+# DEVELOPMENT APPLICATION SETTINGS
+# =================================================================
+app:
+  file-storage:
+    upload-dir: uploads/dev
+  
+  # Enable debug features
+  debug:
+    enabled: true
+    log-requests: true
+    log-responses: true
