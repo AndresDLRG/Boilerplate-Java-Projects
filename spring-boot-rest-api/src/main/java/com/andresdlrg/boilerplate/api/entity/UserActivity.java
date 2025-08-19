@@ -14,14 +14,32 @@ import lombok.Builder;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class UserActivity extends BaseEntity {
+public class UserActivity {
+    @Id
+    @Column(updatable = false, nullable = false, columnDefinition = "uuid")
+    private java.util.UUID id;
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(nullable = false, length = 255)
+    @Column(name = "entity_type", nullable = false, length = 50)
+    private String entityType;
+
+    @Column(name = "entity_id", nullable = false, columnDefinition = "uuid")
+    private java.util.UUID entityId;
+
+    @Column(nullable = false, length = 20)
     private String action;
 
-    @Column(length = 2000)
-    private String details;
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(columnDefinition = "jsonb")
+    private String metadata;
+
+    @Column(name = "ip_address")
+    private String ipAddress;
+
+    @Column(name = "user_agent", columnDefinition = "TEXT")
+    private String userAgent;
 }

@@ -17,6 +17,18 @@ import lombok.Builder;
 @AllArgsConstructor
 @Builder
 public class Publisher extends BaseEntity {
-    @Column(nullable = false, unique = true, length = 100)
+    @Column(nullable = false, unique = true, length = 255)
     private String name;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    @Column(name = "founded_year")
+    private Integer foundedYear;
+
+    @Column(length = 255)
+    private String headquarters;
+
+    @Column(name = "website_url", length = 500)
+    private String websiteUrl;
 }

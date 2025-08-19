@@ -8,6 +8,7 @@ import lombok.Setter;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "authors")
@@ -17,12 +18,24 @@ import lombok.Builder;
 @AllArgsConstructor
 @Builder
 public class Author extends BaseEntity {
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 255)
     private String name;
 
-    @Column(length = 1000)
+    @Column(columnDefinition = "TEXT")
     private String biography;
 
-    @Column(length = 255)
+    @Column(name = "birth_date")
+    private LocalDate birthDate;
+
+    @Column(name = "death_date")
+    private LocalDate deathDate;
+
+    @Column(length = 100)
+    private String nationality;
+
+    @Column(name = "photo_url", length = 500)
     private String photoUrl;
+
+    @Column(name = "website_url", length = 500)
+    private String websiteUrl;
 }

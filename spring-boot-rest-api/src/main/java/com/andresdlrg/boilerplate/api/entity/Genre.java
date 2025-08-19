@@ -19,4 +19,7 @@ import lombok.Builder;
 public class Genre extends BaseEntity {
     @Column(nullable = false, unique = true, length = 100)
     private String name;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
 }

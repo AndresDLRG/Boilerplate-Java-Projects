@@ -15,17 +15,20 @@ import lombok.Builder;
 @AllArgsConstructor
 @Builder
 public class Review extends BaseEntity {
-    @Column(nullable = false)
-    private int rating;
-
-    @Column(length = 2000)
-    private String comment;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "book_id", nullable = false)
+    private Book book;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "book_id")
-    private Book book;
+    @Column(nullable = false)
+    private Integer rating;
+
+    @Column(length = 255)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String comment;
 }
