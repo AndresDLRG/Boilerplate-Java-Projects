@@ -113,14 +113,14 @@ Publisher
 
 ### Phase 2: Core Data Layer
 
-- [ ] **Step 2.1**: Create base entity classes with audit fields
-- [ ] **Step 2.2**: Implement User entity (for activity tracking)
-- [ ] **Step 2.3**: Implement Author entity with soft delete
-- [ ] **Step 2.4**: Implement Genre entity with soft delete
-- [ ] **Step 2.5**: Implement Publisher entity with soft delete
-- [ ] **Step 2.6**: Implement Book entity with relationships and soft delete
-- [ ] **Step 2.7**: Implement Review entity with rating
-- [ ] **Step 2.8**: Implement UserActivity entity for audit trail
+- [x] **Step 2.1**: Create base entity classes with audit fields
+- [x] **Step 2.2**: Implement User entity (for activity tracking)
+- [x] **Step 2.3**: Implement Author entity with soft delete
+- [x] **Step 2.4**: Implement Genre entity with soft delete
+- [x] **Step 2.5**: Implement Publisher entity with soft delete
+- [x] **Step 2.6**: Implement Book entity with relationships and soft delete
+- [x] **Step 2.7**: Implement Review entity with rating
+- [x] **Step 2.8**: Implement UserActivity entity for audit trail
 - [ ] **Step 2.9**: Create repository interfaces extending JpaRepository
 - [ ] **Step 2.10**: Add custom repository methods for search functionality
 
