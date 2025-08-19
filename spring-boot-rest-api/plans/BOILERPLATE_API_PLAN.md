@@ -121,8 +121,8 @@ Publisher
 - [x] **Step 2.6**: Implement Book entity with relationships and soft delete
 - [x] **Step 2.7**: Implement Review entity with rating
 - [x] **Step 2.8**: Implement UserActivity entity for audit trail
-- [ ] **Step 2.9**: Create repository interfaces extending JpaRepository
-- [ ] **Step 2.10**: Add custom repository methods for search functionality
+- [x] **Step 2.9**: Create repository interfaces extending JpaRepository
+- [x] **Step 2.10**: Add custom repository methods for search functionality
 
 ### Phase 3: DTOs and Mapping
 
