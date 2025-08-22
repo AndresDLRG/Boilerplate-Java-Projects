@@ -115,9 +115,9 @@ Publisher
 ### Phase 2: Core Infrastructure & Common Components
 
 - [x] **Step 2.1**: Create base entity classes with audit fields
-- [ ] **Step 2.2**: Reorganize project structure to feature-based packages
+- [x] **Step 2.2**: Reorganize project structure to feature-based packages
 - [ ] **Step 2.3**: Separate configuration classes by feature (Database, Cache, Web, etc.)
-- [ ] **Step 2.4**: Move entities to their respective domain packages
+- [x] **Step 2.4**: Move entities to their respective domain packages
 - [ ] **Step 2.5**: Create base request DTO classes and response DTO records with common validation annotations
 - [ ] **Step 2.6**: Create global exception handler and custom exceptions
 - [ ] **Step 2.7**: Setup base controller with common functionality
