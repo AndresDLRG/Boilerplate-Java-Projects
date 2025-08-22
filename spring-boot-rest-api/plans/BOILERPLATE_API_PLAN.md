@@ -115,93 +115,102 @@ Publisher
 ### Phase 2: Core Infrastructure & Common Components
 
 - [x] **Step 2.1**: Create base entity classes with audit fields
-- [ ] **Step 2.2**: Create base request DTO classes and response DTO records with common validation annotations
-- [ ] **Step 2.3**: Create global exception handler and custom exceptions
-- [ ] **Step 2.4**: Setup base controller with common functionality
-- [ ] **Step 2.5**: Configure MapStruct base mappers
-- [ ] **Step 2.6**: Setup testing configuration and test containers
-- [ ] **Step 2.7**: Configure file storage service infrastructure (abstracted)
-- [ ] **Step 2.8**: Setup caching configuration (Redis)
-- [ ] **Step 2.9**: Implement domain events infrastructure (base classes and event publishing)
-- [ ] **Step 2.10**: Configure async event processing and event listeners
+- [ ] **Step 2.2**: Reorganize project structure to feature-based packages
+- [ ] **Step 2.3**: Separate configuration classes by feature (Database, Cache, Web, etc.)
+- [ ] **Step 2.4**: Move entities to their respective domain packages
+- [ ] **Step 2.5**: Create base request DTO classes and response DTO records with common validation annotations
+- [ ] **Step 2.6**: Create global exception handler and custom exceptions
+- [ ] **Step 2.7**: Setup base controller with common functionality
+- [ ] **Step 2.8**: Configure MapStruct base mappers
+- [ ] **Step 2.9**: Setup testing configuration and test containers
+- [ ] **Step 2.10**: Configure file storage service infrastructure (abstracted)
+- [ ] **Step 2.11**: Setup caching configuration (Redis)
+- [ ] **Step 2.12**: Implement domain events infrastructure (base classes and event publishing)
+- [ ] **Step 2.13**: Configure async event processing and event listeners
 
 ### Phase 3: User Entity Implementation
 
 - [x] **Step 3.1**: Implement User entity (for activity tracking)
-- [ ] **Step 3.2**: Create User repository interface with custom methods
-- [ ] **Step 3.3**: Create User DTOs (CreateUserRequest, UpdateUserRequest, UserResponse, UserSummaryResponse)
-- [ ] **Step 3.4**: Create User MapStruct mapper
-- [ ] **Step 3.5**: Implement UserService with business logic and caching
-- [ ] **Step 3.6**: Implement UserController with full CRUD operations (`/api/v1/users`)
-- [ ] **Step 3.7**: Write comprehensive tests for User (repository, service, controller)
-- [ ] **Step 3.8**: Add User search and filtering capabilities
-- [ ] **Step 3.9**: Add User validation and error handling
-- [ ] **Step 3.10**: Implement User domain events (UserCreated, UserUpdated, etc.)
+- [ ] **Step 3.2**: Move User entity to user domain package
+- [ ] **Step 3.3**: Create User repository interface with custom methods
+- [ ] **Step 3.4**: Create User DTOs (CreateUserRequest, UpdateUserRequest, UserResponse, UserSummaryResponse)
+- [ ] **Step 3.5**: Create User MapStruct mapper
+- [ ] **Step 3.6**: Implement UserService with business logic and caching
+- [ ] **Step 3.7**: Implement UserController with full CRUD operations (`/api/v1/users`)
+- [ ] **Step 3.8**: Write comprehensive tests for User (repository, service, controller)
+- [ ] **Step 3.9**: Add User search and filtering capabilities
+- [ ] **Step 3.10**: Add User validation and error handling
+- [ ] **Step 3.11**: Implement User domain events (UserCreated, UserUpdated, etc.)
 
 ### Phase 4: Genre Entity Implementation
 
 - [x] **Step 4.1**: Implement Genre entity with soft delete
-- [ ] **Step 4.2**: Create Genre repository interface with custom methods
-- [ ] **Step 4.3**: Create Genre DTOs (CreateGenreRequest, UpdateGenreRequest, GenreResponse, GenreSummaryResponse)
-- [ ] **Step 4.4**: Create Genre MapStruct mapper
-- [ ] **Step 4.5**: Implement GenreService with business logic and caching
-- [ ] **Step 4.6**: Implement GenreController with full CRUD operations (`/api/v1/genres`)
-- [ ] **Step 4.7**: Write comprehensive tests for Genre (repository, service, controller)
-- [ ] **Step 4.8**: Add Genre search and filtering capabilities
-- [ ] **Step 4.9**: Add Genre validation and error handling
-- [ ] **Step 4.10**: Implement Genre domain events (GenreCreated, GenreUpdated, etc.)
+- [ ] **Step 4.2**: Move Genre entity to genre domain package
+- [ ] **Step 4.3**: Create Genre repository interface with custom methods
+- [ ] **Step 4.4**: Create Genre DTOs (CreateGenreRequest, UpdateGenreRequest, GenreResponse, GenreSummaryResponse)
+- [ ] **Step 4.5**: Create Genre MapStruct mapper
+- [ ] **Step 4.6**: Implement GenreService with business logic and caching
+- [ ] **Step 4.7**: Implement GenreController with full CRUD operations (`/api/v1/genres`)
+- [ ] **Step 4.8**: Write comprehensive tests for Genre (repository, service, controller)
+- [ ] **Step 4.9**: Add Genre search and filtering capabilities
+- [ ] **Step 4.10**: Add Genre validation and error handling
+- [ ] **Step 4.11**: Implement Genre domain events (GenreCreated, GenreUpdated, etc.)
 
 ### Phase 5: Publisher Entity Implementation
 
 - [x] **Step 5.1**: Implement Publisher entity with soft delete
-- [ ] **Step 5.2**: Create Publisher repository interface with custom methods
-- [ ] **Step 5.3**: Create Publisher DTOs (CreatePublisherRequest, UpdatePublisherRequest, PublisherResponse, PublisherSummaryResponse)
-- [ ] **Step 5.4**: Create Publisher MapStruct mapper
-- [ ] **Step 5.5**: Implement PublisherService with business logic and caching
-- [ ] **Step 5.6**: Implement PublisherController with full CRUD operations (`/api/v1/publishers`)
-- [ ] **Step 5.7**: Write comprehensive tests for Publisher (repository, service, controller)
-- [ ] **Step 5.8**: Add Publisher search and filtering capabilities
-- [ ] **Step 5.9**: Add Publisher validation and error handling
-- [ ] **Step 5.10**: Implement Publisher domain events (PublisherCreated, PublisherUpdated, etc.)
+- [ ] **Step 5.2**: Move Publisher entity to publisher domain package
+- [ ] **Step 5.3**: Create Publisher repository interface with custom methods
+- [ ] **Step 5.4**: Create Publisher DTOs (CreatePublisherRequest, UpdatePublisherRequest, PublisherResponse, PublisherSummaryResponse)
+- [ ] **Step 5.5**: Create Publisher MapStruct mapper
+- [ ] **Step 5.6**: Implement PublisherService with business logic and caching
+- [ ] **Step 5.7**: Implement PublisherController with full CRUD operations (`/api/v1/publishers`)
+- [ ] **Step 5.8**: Write comprehensive tests for Publisher (repository, service, controller)
+- [ ] **Step 5.9**: Add Publisher search and filtering capabilities
+- [ ] **Step 5.10**: Add Publisher validation and error handling
+- [ ] **Step 5.11**: Implement Publisher domain events (PublisherCreated, PublisherUpdated, etc.)
 
 ### Phase 6: Author Entity Implementation
 
 - [x] **Step 6.1**: Implement Author entity with soft delete and photo support
-- [ ] **Step 6.2**: Create Author repository interface with custom methods
-- [ ] **Step 6.3**: Create Author DTOs (CreateAuthorRequest, UpdateAuthorRequest, AuthorResponse, AuthorSummaryResponse)
-- [ ] **Step 6.4**: Create Author MapStruct mapper
-- [ ] **Step 6.5**: Implement AuthorService with business logic, file upload, and caching
-- [ ] **Step 6.6**: Implement AuthorController with CRUD operations and photo upload (`/api/v1/authors`)
-- [ ] **Step 6.7**: Write comprehensive tests for Author (repository, service, controller)
-- [ ] **Step 6.8**: Add Author search and filtering capabilities (name, biography)
-- [ ] **Step 6.9**: Add Author validation, error handling, and photo validation
-- [ ] **Step 6.10**: Implement Author domain events (AuthorCreated, AuthorPhotoUpdated, etc.)
+- [ ] **Step 6.2**: Move Author entity to author domain package
+- [ ] **Step 6.3**: Create Author repository interface with custom methods
+- [ ] **Step 6.4**: Create Author DTOs (CreateAuthorRequest, UpdateAuthorRequest, AuthorResponse, AuthorSummaryResponse)
+- [ ] **Step 6.5**: Create Author MapStruct mapper
+- [ ] **Step 6.6**: Implement AuthorService with business logic, file upload, and caching
+- [ ] **Step 6.7**: Implement AuthorController with CRUD operations and photo upload (`/api/v1/authors`)
+- [ ] **Step 6.8**: Write comprehensive tests for Author (repository, service, controller)
+- [ ] **Step 6.9**: Add Author search and filtering capabilities (name, biography)
+- [ ] **Step 6.10**: Add Author validation, error handling, and photo validation
+- [ ] **Step 6.11**: Implement Author domain events (AuthorCreated, AuthorPhotoUpdated, etc.)
 
 ### Phase 7: Book Entity Implementation
 
 - [x] **Step 7.1**: Implement Book entity with relationships and cover image support
-- [ ] **Step 7.2**: Create Book repository interface with complex relationship queries
-- [ ] **Step 7.3**: Create Book DTOs (CreateBookRequest, UpdateBookRequest, BookResponse, BookSummaryResponse, BookSearchResponse)
-- [ ] **Step 7.4**: Create Book MapStruct mapper with relationship handling
-- [ ] **Step 7.5**: Implement BookService with complex business logic, file upload, and caching
-- [ ] **Step 7.6**: Implement BookController with CRUD, search, filtering, and cover upload (`/api/v1/books`)
-- [ ] **Step 7.7**: Write comprehensive tests for Book (repository, service, controller)
-- [ ] **Step 7.8**: Add advanced Book search (title, description, genre, author, publication date)
-- [ ] **Step 7.9**: Add Book validation, error handling, and cover image validation
-- [ ] **Step 7.10**: Implement Book domain events (BookCreated, BookCoverUpdated, BookPublished, etc.)
+- [ ] **Step 7.2**: Move Book entity to book domain package
+- [ ] **Step 7.3**: Create Book repository interface with complex relationship queries
+- [ ] **Step 7.4**: Create Book DTOs (CreateBookRequest, UpdateBookRequest, BookResponse, BookSummaryResponse, BookSearchResponse)
+- [ ] **Step 7.5**: Create Book MapStruct mapper with relationship handling
+- [ ] **Step 7.6**: Implement BookService with complex business logic, file upload, and caching
+- [ ] **Step 7.7**: Implement BookController with CRUD, search, filtering, and cover upload (`/api/v1/books`)
+- [ ] **Step 7.8**: Write comprehensive tests for Book (repository, service, controller)
+- [ ] **Step 7.9**: Add advanced Book search (title, description, genre, author, publication date)
+- [ ] **Step 7.10**: Add Book validation, error handling, and cover image validation
+- [ ] **Step 7.11**: Implement Book domain events (BookCreated, BookCoverUpdated, BookPublished, etc.)
 
 ### Phase 8: Review Entity Implementation
 
 - [x] **Step 8.1**: Implement Review entity with rating
-- [ ] **Step 8.2**: Create Review repository interface with rating aggregation methods
-- [ ] **Step 8.3**: Create Review DTOs (CreateReviewRequest, UpdateReviewRequest, ReviewResponse, ReviewSummaryResponse)
-- [ ] **Step 8.4**: Create Review MapStruct mapper
-- [ ] **Step 8.5**: Implement ReviewService with rating calculations and caching
-- [ ] **Step 8.6**: Implement ReviewController with CRUD and rating aggregation (`/api/v1/reviews`)
-- [ ] **Step 8.7**: Write comprehensive tests for Review (repository, service, controller)
-- [ ] **Step 8.8**: Add Review search and filtering capabilities
-- [ ] **Step 8.9**: Add Review validation and business rule enforcement
-- [ ] **Step 8.10**: Implement Review domain events (ReviewSubmitted, ReviewUpdated, etc.)
+- [ ] **Step 8.2**: Move Review entity to review domain package
+- [ ] **Step 8.3**: Create Review repository interface with rating aggregation methods
+- [ ] **Step 8.4**: Create Review DTOs (CreateReviewRequest, UpdateReviewRequest, ReviewResponse, ReviewSummaryResponse)
+- [ ] **Step 8.5**: Create Review MapStruct mapper
+- [ ] **Step 8.6**: Implement ReviewService with rating calculations and caching
+- [ ] **Step 8.7**: Implement ReviewController with CRUD and rating aggregation (`/api/v1/reviews`)
+- [ ] **Step 8.8**: Write comprehensive tests for Review (repository, service, controller)
+- [ ] **Step 8.9**: Add Review search and filtering capabilities
+- [ ] **Step 8.10**: Add Review validation and business rule enforcement
+- [ ] **Step 8.11**: Implement Review domain events (ReviewSubmitted, ReviewUpdated, etc.)
 
 ### Phase 9: UserActivity Entity Implementation
 
