@@ -3,10 +3,6 @@ package com.andresdlrg.boilerplate.api;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
-import org.springframework.cache.annotation.EnableCaching;
-import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
-import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
-import org.springframework.transaction.annotation.EnableTransactionManagement;
 
 /**
  * Spring Boot REST API Boilerplate Application
@@ -27,15 +23,18 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
  * - Soft Delete Implementation
  * - Audit Trail with User Activities
  * 
- * @author Andres DL
+ * Configuration is now separated into feature-specific classes:
+ * - DatabaseConfig: JPA, transactions, and auditing configuration
+ * - CacheConfig: Redis caching configuration
+ * - WebConfig: CORS, interceptors, and web MVC configuration
+ * - SecurityConfig: Authentication and authorization (placeholder)
+ * - ObservabilityConfig: Metrics, health checks, and monitoring
+ * 
+ * @author Andres De La Rosa
  * @version 1.0.0
  * @since 2025-08-15
  */
 @SpringBootApplication
-@EnableJpaRepositories
-@EnableJpaAuditing
-@EnableCaching
-@EnableTransactionManagement
 @ConfigurationPropertiesScan
 public class SpringBootRestApiBoilerplateApplication {
 
