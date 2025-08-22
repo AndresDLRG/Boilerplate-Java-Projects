@@ -14,8 +14,8 @@ A comprehensive Spring Boot REST API demonstrating modern Java development pract
          │                       │                       │
          ▼                       ▼                       ▼
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│   DTOs/Records  │    │     Mappers     │    │    Entities     │
-│  (API Layer)    │    │   (MapStruct)   │    │   (JPA/Hibernate)│
+│ Request Classes │    │     Mappers     │    │    Entities     │
+│Response Records │    │   (MapStruct)   │    │   (JPA/Hibernate)│
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
@@ -45,7 +45,8 @@ A comprehensive Spring Boot REST API demonstrating modern Java development pract
 
 - **MapStruct** (DTO-Entity mapping)
 - **Spring Validation** (Bean validation)
-- **Java Records** (DTOs)
+- **Request DTOs** (Classes for easier updates and partial updates)
+- **Response DTOs** (Records for immutability and simplicity)
 
 ### Monitoring & Observability
 
@@ -111,115 +112,141 @@ Publisher
 - [x] **Step 1.5**: Setup Flyway for database migrations
 - [x] **Step 1.6**: Configure logging with structured JSON format
 
-### Phase 2: Core Data Layer
+### Phase 2: Core Infrastructure & Common Components
 
 - [x] **Step 2.1**: Create base entity classes with audit fields
-- [x] **Step 2.2**: Implement User entity (for activity tracking)
-- [x] **Step 2.3**: Implement Author entity with soft delete
-- [x] **Step 2.4**: Implement Genre entity with soft delete
-- [x] **Step 2.5**: Implement Publisher entity with soft delete
-- [x] **Step 2.6**: Implement Book entity with relationships and soft delete
-- [x] **Step 2.7**: Implement Review entity with rating
-- [x] **Step 2.8**: Implement UserActivity entity for audit trail
-- [x] **Step 2.9**: Create repository interfaces extending JpaRepository
-- [x] **Step 2.10**: Add custom repository methods for search functionality
+- [ ] **Step 2.2**: Create base request DTO classes and response DTO records with common validation annotations
+- [ ] **Step 2.3**: Create global exception handler and custom exceptions
+- [ ] **Step 2.4**: Setup base controller with common functionality
+- [ ] **Step 2.5**: Configure MapStruct base mappers
+- [ ] **Step 2.6**: Setup testing configuration and test containers
+- [ ] **Step 2.7**: Configure file storage service infrastructure (abstracted)
+- [ ] **Step 2.8**: Setup caching configuration (Redis)
+- [ ] **Step 2.9**: Implement domain events infrastructure (base classes and event publishing)
+- [ ] **Step 2.10**: Configure async event processing and event listeners
 
-### Phase 3: DTOs and Mapping
+### Phase 3: User Entity Implementation
 
-- [ ] **Step 3.1**: Create Request DTOs using Java Records
-- [ ] **Step 3.2**: Create Response DTOs using Java Records
-- [ ] **Step 3.3**: Create MapStruct mappers for entity-DTO conversion
-- [ ] **Step 3.4**: Add validation annotations to DTOs
-- [ ] **Step 3.5**: Create pagination and search DTOs
+- [x] **Step 3.1**: Implement User entity (for activity tracking)
+- [ ] **Step 3.2**: Create User repository interface with custom methods
+- [ ] **Step 3.3**: Create User DTOs (CreateUserRequest, UpdateUserRequest, UserResponse, UserSummaryResponse)
+- [ ] **Step 3.4**: Create User MapStruct mapper
+- [ ] **Step 3.5**: Implement UserService with business logic and caching
+- [ ] **Step 3.6**: Implement UserController with full CRUD operations (`/api/v1/users`)
+- [ ] **Step 3.7**: Write comprehensive tests for User (repository, service, controller)
+- [ ] **Step 3.8**: Add User search and filtering capabilities
+- [ ] **Step 3.9**: Add User validation and error handling
+- [ ] **Step 3.10**: Implement User domain events (UserCreated, UserUpdated, etc.)
 
-### Phase 4: Business Layer
+### Phase 4: Genre Entity Implementation
 
-- [ ] **Step 4.1**: Implement UserService (basic CRUD)
-- [ ] **Step 4.2**: Implement AuthorService with search and file upload
-- [ ] **Step 4.3**: Implement GenreService with search
-- [ ] **Step 4.4**: Implement PublisherService with search
-- [ ] **Step 4.5**: Implement BookService with complex relationships and search
-- [ ] **Step 4.6**: Implement ReviewService with rating calculations
-- [ ] **Step 4.7**: Implement UserActivityService for audit logging
-- [ ] **Step 4.8**: Implement FileStorageService for image uploads
-- [ ] **Step 4.9**: Add Redis caching to frequently accessed data
+- [x] **Step 4.1**: Implement Genre entity with soft delete
+- [ ] **Step 4.2**: Create Genre repository interface with custom methods
+- [ ] **Step 4.3**: Create Genre DTOs (CreateGenreRequest, UpdateGenreRequest, GenreResponse, GenreSummaryResponse)
+- [ ] **Step 4.4**: Create Genre MapStruct mapper
+- [ ] **Step 4.5**: Implement GenreService with business logic and caching
+- [ ] **Step 4.6**: Implement GenreController with full CRUD operations (`/api/v1/genres`)
+- [ ] **Step 4.7**: Write comprehensive tests for Genre (repository, service, controller)
+- [ ] **Step 4.8**: Add Genre search and filtering capabilities
+- [ ] **Step 4.9**: Add Genre validation and error handling
+- [ ] **Step 4.10**: Implement Genre domain events (GenreCreated, GenreUpdated, etc.)
 
-### Phase 5: API Layer
+### Phase 5: Publisher Entity Implementation
 
-- [ ] **Step 5.1**: Create base controller with common functionality
-- [ ] **Step 5.2**: Implement UserController with versioning (`/api/v1/users`)
-- [ ] **Step 5.3**: Implement AuthorController with file upload endpoints
-- [ ] **Step 5.4**: Implement GenreController
-- [ ] **Step 5.5**: Implement PublisherController
-- [ ] **Step 5.6**: Implement BookController with search and filtering
-- [ ] **Step 5.7**: Implement ReviewController with rating aggregation
-- [ ] **Step 5.8**: Add pagination, sorting, and filtering to all endpoints
+- [x] **Step 5.1**: Implement Publisher entity with soft delete
+- [ ] **Step 5.2**: Create Publisher repository interface with custom methods
+- [ ] **Step 5.3**: Create Publisher DTOs (CreatePublisherRequest, UpdatePublisherRequest, PublisherResponse, PublisherSummaryResponse)
+- [ ] **Step 5.4**: Create Publisher MapStruct mapper
+- [ ] **Step 5.5**: Implement PublisherService with business logic and caching
+- [ ] **Step 5.6**: Implement PublisherController with full CRUD operations (`/api/v1/publishers`)
+- [ ] **Step 5.7**: Write comprehensive tests for Publisher (repository, service, controller)
+- [ ] **Step 5.8**: Add Publisher search and filtering capabilities
+- [ ] **Step 5.9**: Add Publisher validation and error handling
+- [ ] **Step 5.10**: Implement Publisher domain events (PublisherCreated, PublisherUpdated, etc.)
 
-### Phase 6: Error Handling & Validation
+### Phase 6: Author Entity Implementation
 
-- [ ] **Step 6.1**: Create custom exception classes
-- [ ] **Step 6.2**: Implement global exception handler
-- [ ] **Step 6.3**: Add comprehensive validation rules
-- [ ] **Step 6.4**: Create standard error response format
-- [ ] **Step 6.5**: Add business logic validations
+- [x] **Step 6.1**: Implement Author entity with soft delete and photo support
+- [ ] **Step 6.2**: Create Author repository interface with custom methods
+- [ ] **Step 6.3**: Create Author DTOs (CreateAuthorRequest, UpdateAuthorRequest, AuthorResponse, AuthorSummaryResponse)
+- [ ] **Step 6.4**: Create Author MapStruct mapper
+- [ ] **Step 6.5**: Implement AuthorService with business logic, file upload, and caching
+- [ ] **Step 6.6**: Implement AuthorController with CRUD operations and photo upload (`/api/v1/authors`)
+- [ ] **Step 6.7**: Write comprehensive tests for Author (repository, service, controller)
+- [ ] **Step 6.8**: Add Author search and filtering capabilities (name, biography)
+- [ ] **Step 6.9**: Add Author validation, error handling, and photo validation
+- [ ] **Step 6.10**: Implement Author domain events (AuthorCreated, AuthorPhotoUpdated, etc.)
 
-### Phase 7: File Management
+### Phase 7: Book Entity Implementation
 
-- [ ] **Step 7.1**: Configure file upload settings
-- [ ] **Step 7.2**: Implement file upload for author photos
-- [ ] **Step 7.3**: Implement file upload for book covers
-- [ ] **Step 7.4**: Add file validation (size, type, etc.)
-- [ ] **Step 7.5**: Implement file serving endpoints
-- [ ] **Step 7.6**: Add file cleanup for soft-deleted entities
+- [x] **Step 7.1**: Implement Book entity with relationships and cover image support
+- [ ] **Step 7.2**: Create Book repository interface with complex relationship queries
+- [ ] **Step 7.3**: Create Book DTOs (CreateBookRequest, UpdateBookRequest, BookResponse, BookSummaryResponse, BookSearchResponse)
+- [ ] **Step 7.4**: Create Book MapStruct mapper with relationship handling
+- [ ] **Step 7.5**: Implement BookService with complex business logic, file upload, and caching
+- [ ] **Step 7.6**: Implement BookController with CRUD, search, filtering, and cover upload (`/api/v1/books`)
+- [ ] **Step 7.7**: Write comprehensive tests for Book (repository, service, controller)
+- [ ] **Step 7.8**: Add advanced Book search (title, description, genre, author, publication date)
+- [ ] **Step 7.9**: Add Book validation, error handling, and cover image validation
+- [ ] **Step 7.10**: Implement Book domain events (BookCreated, BookCoverUpdated, BookPublished, etc.)
 
-### Phase 8: Search & Filtering
+### Phase 8: Review Entity Implementation
 
-- [ ] **Step 8.1**: Implement full-text search for books (title, description)
-- [ ] **Step 8.2**: Implement search for authors (name, biography)
-- [ ] **Step 8.3**: Add advanced filtering (genre, rating, publication date)
-- [ ] **Step 8.4**: Implement sorting capabilities
-- [ ] **Step 8.5**: Add search result pagination
+- [x] **Step 8.1**: Implement Review entity with rating
+- [ ] **Step 8.2**: Create Review repository interface with rating aggregation methods
+- [ ] **Step 8.3**: Create Review DTOs (CreateReviewRequest, UpdateReviewRequest, ReviewResponse, ReviewSummaryResponse)
+- [ ] **Step 8.4**: Create Review MapStruct mapper
+- [ ] **Step 8.5**: Implement ReviewService with rating calculations and caching
+- [ ] **Step 8.6**: Implement ReviewController with CRUD and rating aggregation (`/api/v1/reviews`)
+- [ ] **Step 8.7**: Write comprehensive tests for Review (repository, service, controller)
+- [ ] **Step 8.8**: Add Review search and filtering capabilities
+- [ ] **Step 8.9**: Add Review validation and business rule enforcement
+- [ ] **Step 8.10**: Implement Review domain events (ReviewSubmitted, ReviewUpdated, etc.)
 
-### Phase 9: Monitoring & Observability
+### Phase 9: UserActivity Entity Implementation
 
-- [ ] **Step 9.1**: Configure Spring Boot Actuator endpoints
-- [ ] **Step 9.2**: Setup Micrometer for Prometheus metrics
-- [ ] **Step 9.3**: Configure OpenTelemetry for distributed tracing
-- [ ] **Step 9.4**: Add custom metrics for business operations
-- [ ] **Step 9.5**: Configure health check indicators
-- [ ] **Step 9.6**: Setup structured logging with correlation IDs
+- [x] **Step 9.1**: Implement UserActivity entity for audit trail
+- [ ] **Step 9.2**: Create UserActivity repository interface with audit methods
+- [ ] **Step 9.3**: Create UserActivity DTOs (UserActivityResponse, UserActivitySummaryResponse)
+- [ ] **Step 9.4**: Create UserActivity MapStruct mapper
+- [ ] **Step 9.5**: Implement UserActivityService for audit logging
+- [ ] **Step 9.6**: Implement UserActivityController for audit trail viewing (`/api/v1/activities`)
+- [ ] **Step 9.7**: Write comprehensive tests for UserActivity (repository, service, controller)
+- [ ] **Step 9.8**: Add automatic activity logging across all entities
+- [ ] **Step 9.9**: Add activity filtering and reporting capabilities
+- [ ] **Step 9.10**: Connect UserActivity with domain events (automatic activity logging via event listeners)
 
-### Phase 10: API Documentation
+### Phase 10: Advanced Features & Integration
 
-- [ ] **Step 10.1**: Configure OpenAPI 3 specification
-- [ ] **Step 10.2**: Add Swagger UI configuration
-- [ ] **Step 10.3**: Document all endpoints with examples
-- [ ] **Step 10.4**: Add API versioning documentation
-- [ ] **Step 10.5**: Create comprehensive API usage examples
+- [ ] **Step 10.1**: Implement advanced search across multiple entities
+- [ ] **Step 10.2**: Add comprehensive pagination, sorting, and filtering to all endpoints
+- [ ] **Step 10.3**: Implement cross-entity validation rules
+- [ ] **Step 10.4**: Add file cleanup for soft-deleted entities
+- [ ] **Step 10.5**: Implement bulk operations for efficiency
+- [ ] **Step 10.6**: Add data export/import capabilities
+- [ ] **Step 10.7**: Implement advanced caching strategies with cache invalidation
+- [ ] **Step 10.8**: Add performance optimization for complex queries
 
-### Phase 11: Testing
+### Phase 11: API Documentation & OpenAPI
 
-- [ ] **Step 11.1**: Setup testing configuration and profiles
-- [ ] **Step 11.2**: Write unit tests for repositories
-- [ ] **Step 11.3**: Write unit tests for services
-- [ ] **Step 11.4**: Write unit tests for controllers
-- [ ] **Step 11.5**: Write unit tests for mappers
-- [ ] **Step 11.6**: Setup Testcontainers for integration tests
-- [ ] **Step 11.7**: Write integration tests for API endpoints
-- [ ] **Step 11.8**: Write integration tests for database operations
-- [ ] **Step 11.9**: Add performance tests for search functionality
-- [ ] **Step 11.10**: Create test data builders and fixtures
+- [ ] **Step 11.1**: Configure OpenAPI 3 specification
+- [ ] **Step 11.2**: Add Swagger UI configuration
+- [ ] **Step 11.3**: Document all endpoints with examples and schemas
+- [ ] **Step 11.4**: Add API versioning documentation
+- [ ] **Step 11.5**: Create comprehensive API usage examples for each entity
+- [ ] **Step 11.6**: Add request/response examples for all DTOs
 
-### Phase 12: Caching Strategy
+### Phase 12: Monitoring & Observability
 
-- [ ] **Step 12.1**: Configure Redis connection
-- [ ] **Step 12.2**: Implement caching for frequently accessed books
-- [ ] **Step 12.3**: Implement caching for author information
-- [ ] **Step 12.4**: Add cache eviction strategies
-- [ ] **Step 12.5**: Implement distributed caching for search results
-- [ ] **Step 12.6**: Add cache monitoring and metrics
+- [ ] **Step 12.1**: Configure Spring Boot Actuator endpoints
+- [ ] **Step 12.2**: Setup Micrometer for Prometheus metrics
+- [ ] **Step 12.3**: Configure OpenTelemetry for distributed tracing
+- [ ] **Step 12.4**: Add custom metrics for business operations
+- [ ] **Step 12.5**: Configure health check indicators
+- [ ] **Step 12.6**: Setup structured logging with correlation IDs
+- [ ] **Step 12.7**: Add performance monitoring for each entity
 
-### Phase 13: Performance Optimization
+### Phase 13: Performance Optimization & Final Polish
 
 - [ ] **Step 13.1**: Optimize database queries with proper indexing
 - [ ] **Step 13.2**: Implement lazy loading for relationships
@@ -227,11 +254,13 @@ Publisher
 - [ ] **Step 13.4**: Optimize file upload/download performance
 - [ ] **Step 13.5**: Add response compression
 - [ ] **Step 13.6**: Implement efficient pagination for large datasets
+- [ ] **Step 13.7**: Performance testing and optimization
+- [ ] **Step 13.8**: Security audit and hardening
 
 ### Phase 14: Documentation & Deployment
 
 - [ ] **Step 14.1**: Create comprehensive README.md
-- [ ] **Step 14.2**: Document API usage examples
+- [ ] **Step 14.2**: Document API usage examples for each entity
 - [ ] **Step 14.3**: Create development setup guide
 - [ ] **Step 14.4**: Add Docker deployment configuration
 - [ ] **Step 14.5**: Create environment-specific configurations
@@ -244,24 +273,32 @@ src/
 ├── main/
 │   ├── java/com/andresdlrg/boilerplate/api/
 │   │   ├── config/              # Configuration classes
-│   │   ├── controller/          # REST controllers
-│   │   │   └── v1/             # Version 1 controllers
-│   │   ├── dto/                # Data Transfer Objects (Records)
-│   │   │   ├── request/        # Request DTOs
-│   │   │   └── response/       # Response DTOs
-│   │   ├── entity/             # JPA entities
-│   │   ├── exception/          # Custom exceptions
-│   │   ├── mapper/             # MapStruct mappers
-│   │   ├── repository/         # JPA repositories
-│   │   ├── service/            # Business logic
-│   │   │   └── impl/          # Service implementations
-│   │   └── util/              # Utility classes
+│   │   ├── common/              # Shared components
+│   │   │   ├── dto/            # Base DTOs and common responses
+│   │   │   ├── entity/         # Base entities and audit fields
+│   │   │   ├── exception/      # Global exception handling
+│   │   │   ├── mapper/         # Base MapStruct configuration
+│   │   │   ├── service/        # Shared services (FileStorage, etc.)
+│   │   │   └── util/           # Utility classes
+│   │   ├── user/               # User domain feature
+│   │   │   ├── dto/           # User-specific DTOs
+│   │   │   ├── entity/        # User entity
+│   │   │   ├── repository/    # User repository
+│   │   │   ├── service/       # User service
+│   │   │   ├── controller/    # User controller
+│   │   │   └── mapper/        # User mapper
+│   │   ├── genre/              # Genre domain feature
+│   │   ├── publisher/          # Publisher domain feature
+│   │   ├── author/             # Author domain feature
+│   │   ├── book/               # Book domain feature (main aggregate)
+│   │   ├── review/             # Review domain feature
+│   │   └── activity/           # UserActivity domain feature
 │   └── resources/
 │       ├── db/migration/       # Flyway migrations
 │       ├── static/            # Static files
 │       └── application.yml    # Configuration
 └── test/
-    ├── java/                  # Test classes
+    ├── java/                  # Test classes (mirror main structure)
     └── resources/            # Test resources
 ```
 
